@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ui-review-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiUiReview",
+  "ontologySha256": "b7956138a09b7363eb798c6aab352bf2eb76c1d401614d00c7198734733e4383",
+  "ontologyMetadataSha256": "0dad79fb5f4c2d8abd87cb1d92333070501829bafa46b58c63673c6b7b7abf45",
+  "sdkTreeSha256": "e70e06e5ebfbc99bb05be7407505c1d684db6b0ed429a4bcbd0f4ac851bb2e06",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5639d4a3220c0929f59ff0554d33fbb4bb65f83eb05998361b6a9e20fc058b89"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a851b3d4e8a7262241ec32bf40fff6c9698e112ebbf91425110744ca7364892f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7ca5743c6dd38c144df9515b04dd2cbd09192665efdea78b0da9edc83c56609f"
+    },
+    {
+      "path": "sdk/ontology/actions/acceptArchitectureDecision.ts",
+      "sha256": "d215beff67a024e72dbd19853819b898ed3508d4aec0f7a67a47356f90087d4d"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVerdict.ts",
+      "sha256": "772cb805126f1429f9555d3a6866b4b1cdf91544dc75e9ec17fdc41bd3ca4a7f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerReviewCase.ts",
+      "sha256": "a6511e5fbeffa0441b45e1eb91ddf124b818c0caed53515af207e39879fee91f"
+    },
+    {
+      "path": "sdk/ontology/actions/syncBrowserstackShape.ts",
+      "sha256": "7a38200fa2e83d4fb63060da4f513f373e4e794c2e700112a2695354ad3b8c7e"
+    },
+    {
+      "path": "sdk/ontology/actions/validateMcpManifest.ts",
+      "sha256": "90bc7aa906cf208bec96ad507e3c4b935aad4de850603ef58efd9fd3a921f7f2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f0bd61bd0b4e330d9393d8a6bcfcbbd80554346f7f19f48ed5558e49c21c5232"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "45f6e4783e4e4d3cd6c28a876127f65615acfb53c9a47893835fc56a00e0ce25"
+    },
+    {
+      "path": "sdk/ontology/objects/AgentSkill.ts",
+      "sha256": "3fb5a0554bf8f3a52b7716e7a161c7ab360333f1113dc55b51054403f099cb3a"
+    },
+    {
+      "path": "sdk/ontology/objects/ArchitectureDecision.ts",
+      "sha256": "f46e2a549e4a9362071e58c0086540903c307b23c2f741042572154c9c5b9eaf"
+    },
+    {
+      "path": "sdk/ontology/objects/BrowserStackShape.ts",
+      "sha256": "69500c870d5b591116a19304251ec1932676fe51a542e4219acd8ace62e08a8d"
+    },
+    {
+      "path": "sdk/ontology/objects/McpServerManifest.ts",
+      "sha256": "4a5abf3ded4b882c7dfaaaa1ef12d5e6e2219dea03de231f9d92e42323a398f4"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewCase.ts",
+      "sha256": "b02c8033d9544c9e5637fcbdf57e22506b237a7019dc0b6d5903074de44e018a"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewVerdict.ts",
+      "sha256": "63e02014428835614da9c41e3c3f6cca9bbbd24ae89cfc5c702ec04bfedb7804"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
