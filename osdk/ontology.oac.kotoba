@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ui-review
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.uireviewharness.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ui-review")
+  (:iri-base "https://itonami.cloud/ns/ui-review-harness#")
+
+  (class :ui-review-harness/ReviewCase
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/caseId :ui-review-harness/scenarioName :ui-review-harness/targetDigest :ui-review-harness/browserStackShape :ui-review-harness/isActive])
+    (:invariant "case.targetDigest != null && case.browserStackShape != null")
+    (:meaning "Ensures that every ReviewCase references a valid BrowserStackShape and that the targetDigest is non-empty."))
+
+  (class :ui-review-harness/ReviewVerdict
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/verdictId :ui-review-harness/passStatus :ui-review-harness/score :ui-review-harness/findings :ui-review-harness/reviewedAt :ui-review-harness/agentLoopIterations])
+    (:invariant "verdict.score >= 0.0 && verdict.score <= 1.0 && verdict.cases.size() == 1")
+    (:meaning "Guarantees that a ReviewVerdict is always linked to exactly one ReviewCase and that the score is within [0.0, 1.0]."))
+
+  (class :ui-review-harness/BrowserStackShape
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/shapeId :ui-review-harness/browserName :ui-review-harness/deviceType :ui-review-harness/osVersion :ui-review-harness/isOssEligible :ui-review-harness/lastSyncedAt])
+    (:invariant "forall case in activeCases: case.shapes.all(s -> s.isOssEligible == true)")
+    (:meaning "Enforces that only shapes marked isOssEligible=true may be referenced by active review cases."))
+
+  (class :ui-review-harness/AgentSkill
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/skillId :ui-review-harness/skillName :ui-review-harness/promptTemplate :ui-review-harness/maxIterations :ui-review-harness/isEnabled])
+    (:invariant "manifest.skills.all(s -> s.isEnabled == true && s.promptTemplate != null)")
+    (:meaning "Ensures that every AgentSkill exposed by an McpServerManifest is enabled and has a valid promptTemplate."))
+
+  (class :ui-review-harness/McpServerManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/manifestId :ui-review-harness/serverName :ui-review-harness/protocolVersion :ui-review-harness/toolCount :ui-review-harness/isSelfCheckPassing :ui-review-harness/lastValidatedAt])
+    (:invariant "forall adr in adrs(shape): if adr.isSuperseded then no other accepted adr exists for shape")
+    (:meaning "Prevents conflicting active ADRs on the same BrowserStackShape when one is superseded."))
+
+  (class :ui-review-harness/ArchitectureDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:ui-review-harness/DomainGovernedArtifact])
+    (:primary-key :ui-review-harness/entityId)
+    (:required [:ui-review-harness/entityId :ui-review-harness/adrId :ui-review-harness/title :ui-review-harness/status :ui-review-harness/decisionDate :ui-review-harness/isSuperseded :ui-review-harness/rationale])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An Architecture Decision Record (ADR) in docs/adr/ that documents design choices for the review harness."))
+
+  (relation :ui-review-harness/caseEvaluatesShape
+    (:from :ui-review-harness/ReviewCase)
+    (:to :ui-review-harness/BrowserStackShape)
+    (:foreign-key :ui-review-harness/entityId))
+
+  (relation :ui-review-harness/verdictFromCase
+    (:from :ui-review-harness/ReviewVerdict)
+    (:to :ui-review-harness/ReviewCase)
+    (:foreign-key :ui-review-harness/entityId))
+
+  (relation :ui-review-harness/skillDrivesVerdict
+    (:from :ui-review-harness/AgentSkill)
+    (:to :ui-review-harness/ReviewVerdict)
+    (:foreign-key :ui-review-harness/entityId))
+
+  (relation :ui-review-harness/manifestExposesSkill
+    (:from :ui-review-harness/McpServerManifest)
+    (:to :ui-review-harness/AgentSkill)
+    (:foreign-key :ui-review-harness/entityId))
+
+  (relation :ui-review-harness/adrGovernsShape
+    (:from :ui-review-harness/ArchitectureDecision)
+    (:to :ui-review-harness/BrowserStackShape)
+    (:foreign-key :ui-review-harness/entityId))
+
+  (action :ui-review-harness/register-review-case
+    (:target :ui-review-harness/ReviewCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution."))
+
+  (action :ui-review-harness/record-verdict
+    (:target :ui-review-harness/ReviewVerdict)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case."))
+
+  (action :ui-review-harness/sync-browserstack-shape
+    (:target :ui-review-harness/BrowserStackShape)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json."))
+
+  (action :ui-review-harness/validate-mcp-manifest
+    (:target :ui-review-harness/McpServerManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status."))
+
+  (action :ui-review-harness/accept-architecture-decision
+    (:target :ui-review-harness/ArchitectureDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an ADR as accepted and records the decision date."))
+
+)
