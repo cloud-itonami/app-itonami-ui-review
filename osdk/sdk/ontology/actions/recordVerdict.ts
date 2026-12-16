@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordVerdict {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentLoopIterations: {
-      displayName: 'AgentLoopIterations';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,10 +47,10 @@ export namespace recordVerdict {
       nullable: false;
       type: 'string';
     };
-    findings: {
-      displayName: 'Findings';
+    findingsSummary: {
+      displayName: 'FindingsSummary';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     governanceStatus: {
@@ -53,23 +59,29 @@ export namespace recordVerdict {
       nullable: false;
       type: 'string';
     };
-    passStatus: {
-      displayName: 'PassStatus';
+    isBlocking: {
+      displayName: 'IsBlocking';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewedAt: {
       displayName: 'ReviewedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    score: {
-      displayName: 'Score';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,8 +95,8 @@ export namespace recordVerdict {
       nullable: false;
       type: 'string';
     };
-    verdictId: {
-      displayName: 'VerdictId';
+    verdictOutcome: {
+      displayName: 'VerdictOutcome';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +104,12 @@ export namespace recordVerdict {
   };
 
   /**
-   * Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case.
+   * Records a structured verdict outcome for a review case, including confidence score and blocking flag.
    */
   export interface Params {
-    readonly agentLoopIterations?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,27 +119,29 @@ export namespace recordVerdict {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findings?: ActionParam.PrimitiveType<'string'> | null;
+    readonly findingsSummary: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passStatus: ActionParam.PrimitiveType<'boolean'>;
+    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly score: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdictId: ActionParam.PrimitiveType<'string'>;
+    readonly verdictOutcome: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case.
+     * Records a structured verdict outcome for a review case, including confidence score and blocking flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordVerdict.Params,
@@ -140,31 +156,33 @@ export namespace recordVerdict {
 }
 
 /**
- * Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case.
+ * Records a structured verdict outcome for a review case, including confidence score and blocking flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [agentLoopIterations]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [findings]
+ * @param {ActionParam.PrimitiveType<"string">} findingsSummary
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} passStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"double">} score
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdictId
+ * @param {ActionParam.PrimitiveType<"string">} verdictOutcome
  */
 export interface recordVerdict extends ActionDefinition<recordVerdict.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordVerdict';
-    description: 'Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case.';
-    displayName: 'Record Verdict';
+    description: 'Records a structured verdict outcome for a review case, including confidence score and blocking flag.';
+    displayName: 'Record Review Verdict';
     modifiedEntities: {
       ReviewVerdict: {
         created: true;

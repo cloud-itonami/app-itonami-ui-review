@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-ui-review
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.uireviewharness.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-ui-review")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2517)
+    (:md/sha256 "d26756adb584a3233742c117b0b2e56c51f3e55cfcca53823b94e0f4218cbb14"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "agent/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 2545)
+    (:md/sha256 "87b0d79a2e9942b3b0003b2d8ba1f5ef4b285baecce60cd499425388950d53dc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-browserstack-oss-uiux-review.md")
+    (:md/role :adr)
+    (:md/bytes 3847)
+    (:md/sha256 "2971ae22d02a6bdd2bd05ad0f186d8b1fc695135c55841f135e0f1653ffa0548"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0002-agent-driven-live-review.md")
+    (:md/role :adr)
+    (:md/bytes 3199)
+    (:md/sha256 "5d3c371f7e276d2ae12b9c5915b05bdbae3b38466bf3b96c5e6b322ee46c3fe2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "mcp/ui-review/README.md")
+    (:md/role :readme)
+    (:md/bytes 899)
+    (:md/sha256 "5868657efd62eec816ea583e37e2ce0d578d925c66dfa6cfc23f666a4723f654"))
+
+)

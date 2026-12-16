@@ -2,7 +2,7 @@
   "actionTypes": {
     "accept-architecture-decision": {
       "apiName": "accept-architecture-decision",
-      "description": "Marks an ADR as accepted and records the decision date.",
+      "description": "Transitions an ADR from proposed to accepted status, recording the decision timestamp.",
       "displayName": "Accept Architecture Decision",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "adrId": {
+        "adrNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AdrNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdrId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,13 +38,31 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionDate": {
+        "decidedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DecisionDate",
+          "displayName": "DecidedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "decisionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "decisionTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DecisionTitle",
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -118,12 +145,12 @@
             }
           }
         },
-        "isSuperseded": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSuperseded",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,22 +163,13 @@
           "required": false,
           "typeClasses": []
         },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "title": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Title",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -176,23 +194,23 @@
       "rid": "ri.action.accept-architecture-decision",
       "status": "ACTIVE"
     },
-    "record-verdict": {
-      "apiName": "record-verdict",
-      "description": "Records a verdict produced by the agent loop (src/ui_review/agent_loop.cljc) against a review case.",
-      "displayName": "Record Verdict",
+    "activate-agent-skill": {
+      "apiName": "activate-agent-skill",
+      "description": "Enables or disables an agent skill in the review agent loop and resets invocation counters.",
+      "displayName": "Activate Agent Skill",
       "operations": [
         {
-          "objectTypeApiName": "ReviewVerdict",
+          "objectTypeApiName": "AgentSkill",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "agentLoopIterations": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AgentLoopIterations",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -250,15 +268,6 @@
             }
           }
         },
-        "findings": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Findings",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -294,30 +303,66 @@
             }
           }
         },
-        "passStatus": {
+        "invocationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "InvocationCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "PassStatus",
+          "displayName": "IsActive",
           "required": true,
           "typeClasses": []
         },
-        "reviewedAt": {
+        "lastInvokedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReviewedAt",
+          "displayName": "LastInvokedAt",
           "required": false,
           "typeClasses": []
         },
-        "score": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Score",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "skillDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SkillDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "skillName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SkillName",
           "required": true,
           "typeClasses": []
         },
@@ -338,13 +383,198 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verdictId": {
+        }
+      },
+      "rid": "ri.action.activate-agent-skill",
+      "status": "ACTIVE"
+    },
+    "record-verdict": {
+      "apiName": "record-verdict",
+      "description": "Records a structured verdict outcome for a review case, including confidence score and blocking flag.",
+      "displayName": "Record Review Verdict",
+      "operations": [
+        {
+          "objectTypeApiName": "ReviewVerdict",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerdictId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "findingsSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FindingsSummary",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isBlocking": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBlocking",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verdictOutcome": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerdictOutcome",
           "required": true,
           "typeClasses": []
         }
@@ -354,7 +584,7 @@
     },
     "register-review-case": {
       "apiName": "register-review-case",
-      "description": "Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution.",
+      "description": "Registers a new UI/UX review case with target artifact digest, priority, and automation flag.",
       "displayName": "Register Review Case",
       "operations": [
         {
@@ -363,21 +593,21 @@
         }
       ],
       "parameters": {
-        "browserStackShape": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BrowserStackShape",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "caseId": {
+        "caseTitle": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaseId",
+          "displayName": "CaseTitle",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +700,48 @@
             }
           }
         },
-        "isActive": {
+        "isAutomated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsAutomated",
           "required": false,
           "typeClasses": []
         },
-        "scenarioName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScenarioName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "priority": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Priority",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +778,7 @@
     },
     "sync-browserstack-shape": {
       "apiName": "sync-browserstack-shape",
-      "description": "Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json.",
+      "description": "Synchronizes a browser/device shape declaration against the BrowserStack OSS eligibility matrix.",
       "displayName": "Sync BrowserStack Shape",
       "operations": [
         {
@@ -537,6 +794,15 @@
           "description": "",
           "displayName": "BrowserName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -646,31 +912,22 @@
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSyncedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "osVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OsVersion",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shapeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShapeId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -690,6 +947,24 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "viewportHeight": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViewportHeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "viewportWidth": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViewportWidth",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.sync-browserstack-shape",
@@ -697,7 +972,7 @@
     },
     "validate-mcp-manifest": {
       "apiName": "validate-mcp-manifest",
-      "description": "Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status.",
+      "description": "Runs the MCP self-check probe against a server manifest and updates reachability status.",
       "displayName": "Validate MCP Manifest",
       "operations": [
         {
@@ -706,6 +981,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -795,40 +1079,40 @@
             }
           }
         },
-        "isSelfCheckPassing": {
+        "isReachable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSelfCheckPassing",
+          "displayName": "IsReachable",
           "required": false,
           "typeClasses": []
         },
-        "lastValidatedAt": {
+        "lastProbedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastValidatedAt",
+          "displayName": "LastProbedAt",
           "required": false,
           "typeClasses": []
         },
-        "manifestId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManifestId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "protocolVersion": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProtocolVersion",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "serverName": {
@@ -840,13 +1124,22 @@
           "required": true,
           "typeClasses": []
         },
+        "serverVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServerVersion",
+          "required": true,
+          "typeClasses": []
+        },
         "toolCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ToolCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -874,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ui-review under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AgentSkill": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,19 +1278,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "verdicts",
+          "apiName": "mcpServers",
           "cardinality": "MANY",
-          "displayName": "verdicts",
-          "linkTypeRid": "ri.AgentSkill.skill-drives-verdict.ReviewVerdict",
-          "objectTypeApiName": "ReviewVerdict",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "manifests",
-          "cardinality": "ONE",
-          "displayName": "manifests",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.McpServerManifest.manifest-exposes-skill.AgentSkill",
+          "displayName": "mcpServers",
+          "linkTypeRid": "ri.AgentSkill.agent-skill-invokes-mcp-server.McpServerManifest",
           "objectTypeApiName": "McpServerManifest",
           "status": "ACTIVE"
         }
@@ -1014,7 +1290,7 @@
         "aliases": [],
         "apiName": "AgentSkill",
         "datasources": [],
-        "description": "A skill definition (agent/SKILL.md) that governs the agent-driven live review loop described in ADR 0002.",
+        "description": "A skill definition used by the itonami review agent loop to drive automated UI/UX inspection via MCP tool calls.",
         "displayName": "Agent Skill",
         "icon": {
           "color": "#2D72D2",
@@ -1024,6 +1300,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AgentSkill.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1084,48 +1372,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsEnabled",
-            "rid": "ri.AgentSkill.isEnabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "maxIterations": {
+          "invocationCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MaxIterations",
-            "rid": "ri.AgentSkill.maxIterations",
+            "displayName": "InvocationCount",
+            "rid": "ri.AgentSkill.invocationCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "promptTemplate": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PromptTemplate",
-            "rid": "ri.AgentSkill.promptTemplate",
+            "displayName": "IsActive",
+            "rid": "ri.AgentSkill.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "skillId": {
+          "lastInvokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastInvokedAt",
+            "rid": "ri.AgentSkill.lastInvokedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SkillId",
-            "rid": "ri.AgentSkill.skillId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AgentSkill.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AgentSkill.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "skillDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SkillDescription",
+            "rid": "ri.AgentSkill.skillDescription",
             "status": {
               "type": "active"
             },
@@ -1178,7 +1490,7 @@
     "ArchitectureDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1187,11 +1499,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "shapes",
+          "apiName": "governedCases",
           "cardinality": "MANY",
-          "displayName": "shapes",
-          "linkTypeRid": "ri.ArchitectureDecision.adr-governs-shape.BrowserStackShape",
-          "objectTypeApiName": "BrowserStackShape",
+          "displayName": "governedCases",
+          "linkTypeRid": "ri.ArchitectureDecision.architecture-decision-governs-review-case.ReviewCase",
+          "objectTypeApiName": "ReviewCase",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "influencingVerdicts",
+          "cardinality": "ONE",
+          "displayName": "influencingVerdicts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReviewVerdict.review-verdict-influences-decision.ArchitectureDecision",
+          "objectTypeApiName": "ReviewVerdict",
           "status": "ACTIVE"
         }
       ],
@@ -1199,7 +1520,7 @@
         "aliases": [],
         "apiName": "ArchitectureDecision",
         "datasources": [],
-        "description": "An Architecture Decision Record (ADR) in docs/adr/ that documents design choices for the review harness.",
+        "description": "An Architecture Decision Record (ADR) governing review harness design choices, such as BrowserStack OSS eligibility or agent-driven review adoption.",
         "displayName": "Architecture Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1209,12 +1530,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adrId": {
+          "adrNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AdrNumber",
+            "rid": "ri.ArchitectureDecision.adrNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdrId",
-            "rid": "ri.ArchitectureDecision.adrId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ArchitectureDecision.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1233,12 +1566,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionDate": {
+          "decidedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DecisionDate",
-            "rid": "ri.ArchitectureDecision.decisionDate",
+            "displayName": "DecidedAt",
+            "rid": "ri.ArchitectureDecision.decidedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionStatus",
+            "rid": "ri.ArchitectureDecision.decisionStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decisionTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DecisionTitle",
+            "rid": "ri.ArchitectureDecision.decisionTitle",
             "status": {
               "type": "active"
             },
@@ -1293,12 +1650,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSuperseded": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSuperseded",
-            "rid": "ri.ArchitectureDecision.isSuperseded",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ArchitectureDecision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1317,24 +1674,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.ArchitectureDecision.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.ArchitectureDecision.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ArchitectureDecision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1375,7 +1720,7 @@
     "BrowserStackShape": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1384,21 +1729,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "cases",
+          "apiName": "reviewCases",
           "cardinality": "ONE",
-          "displayName": "cases",
+          "displayName": "reviewCases",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewCase.case-evaluates-shape.BrowserStackShape",
+          "linkTypeRid": "ri.ReviewCase.review-case-uses-browser-shape.BrowserStackShape",
           "objectTypeApiName": "ReviewCase",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "adrs",
-          "cardinality": "ONE",
-          "displayName": "adrs",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ArchitectureDecision.adr-governs-shape.BrowserStackShape",
-          "objectTypeApiName": "ArchitectureDecision",
           "status": "ACTIVE"
         }
       ],
@@ -1406,7 +1742,7 @@
         "aliases": [],
         "apiName": "BrowserStackShape",
         "datasources": [],
-        "description": "A declarative shape (compat/browserstack-shape.json) describing browser/device configurations for the BrowserStack Open Source program.",
+        "description": "A declarative shape describing a browser/device combination for BrowserStack real-browser session provisioning.",
         "displayName": "BrowserStack Shape",
         "icon": {
           "color": "#2D72D2",
@@ -1422,6 +1758,18 @@
             },
             "displayName": "BrowserName",
             "rid": "ri.BrowserStackShape.browserName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserStackShape.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1512,36 +1860,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.BrowserStackShape.lastSyncedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserStackShape.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "osVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OsVersion",
-            "rid": "ri.BrowserStackShape.osVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shapeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ShapeId",
-            "rid": "ri.BrowserStackShape.shapeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserStackShape.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1571,6 +1907,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "viewportHeight": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViewportHeight",
+            "rid": "ri.BrowserStackShape.viewportHeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "viewportWidth": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViewportWidth",
+            "rid": "ri.BrowserStackShape.viewportWidth",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BrowserStackShape",
@@ -1582,7 +1942,7 @@
     "McpServerManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1591,10 +1951,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "skills",
-          "cardinality": "MANY",
-          "displayName": "skills",
-          "linkTypeRid": "ri.McpServerManifest.manifest-exposes-skill.AgentSkill",
+          "apiName": "agentSkills",
+          "cardinality": "ONE",
+          "displayName": "agentSkills",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AgentSkill.agent-skill-invokes-mcp-server.McpServerManifest",
           "objectTypeApiName": "AgentSkill",
           "status": "ACTIVE"
         }
@@ -1603,7 +1964,7 @@
         "aliases": [],
         "apiName": "McpServerManifest",
         "datasources": [],
-        "description": "The MCP (Model Context Protocol) server manifest (mcp/ui-review/manifest.json) that exposes the UI review harness as an MCP tool.",
+        "description": "A manifest describing an MCP (Model Context Protocol) server endpoint used by the review agent for tool discovery and invocation.",
         "displayName": "MCP Server Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1613,6 +1974,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.McpServerManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1673,48 +2046,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSelfCheckPassing": {
+          "isReachable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSelfCheckPassing",
-            "rid": "ri.McpServerManifest.isSelfCheckPassing",
+            "displayName": "IsReachable",
+            "rid": "ri.McpServerManifest.isReachable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastValidatedAt": {
+          "lastProbedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastValidatedAt",
-            "rid": "ri.McpServerManifest.lastValidatedAt",
+            "displayName": "LastProbedAt",
+            "rid": "ri.McpServerManifest.lastProbedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manifestId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManifestId",
-            "rid": "ri.McpServerManifest.manifestId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.McpServerManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "protocolVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProtocolVersion",
-            "rid": "ri.McpServerManifest.protocolVersion",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.McpServerManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1727,6 +2100,18 @@
             },
             "displayName": "ServerName",
             "rid": "ri.McpServerManifest.serverName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serverVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServerVersion",
+            "rid": "ri.McpServerManifest.serverVersion",
             "status": {
               "type": "active"
             },
@@ -1779,7 +2164,7 @@
     "ReviewCase": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1788,20 +2173,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "shapes",
+          "apiName": "verdicts",
           "cardinality": "MANY",
-          "displayName": "shapes",
-          "linkTypeRid": "ri.ReviewCase.case-evaluates-shape.BrowserStackShape",
+          "displayName": "verdicts",
+          "linkTypeRid": "ri.ReviewCase.review-case-has-verdict.ReviewVerdict",
+          "objectTypeApiName": "ReviewVerdict",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "browserShapes",
+          "cardinality": "MANY",
+          "displayName": "browserShapes",
+          "linkTypeRid": "ri.ReviewCase.review-case-uses-browser-shape.BrowserStackShape",
           "objectTypeApiName": "BrowserStackShape",
           "status": "ACTIVE"
         },
         {
-          "apiName": "verdicts",
+          "apiName": "governingDecision",
           "cardinality": "ONE",
-          "displayName": "verdicts",
+          "displayName": "governingDecision",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ReviewVerdict.verdict-from-case.ReviewCase",
-          "objectTypeApiName": "ReviewVerdict",
+          "linkTypeRid": "ri.ArchitectureDecision.architecture-decision-governs-review-case.ReviewCase",
+          "objectTypeApiName": "ArchitectureDecision",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ui-review-harness-to-repository-anchor.ReviewCase",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ui-review-harness-to-canonical-parent.ReviewCase",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1809,7 +2220,7 @@
         "aliases": [],
         "apiName": "ReviewCase",
         "datasources": [],
-        "description": "A declarative test case defined in cases/review-cases.edn that specifies a UI/UX scenario to be evaluated against a target artifact.",
+        "description": "A single UI/UX review scenario targeting an Otehon shell build or dApp artifact, executed via BrowserStack real-browser sessions.",
         "displayName": "Review Case",
         "icon": {
           "color": "#2D72D2",
@@ -1819,24 +2230,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "browserStackShape": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BrowserStackShape",
-            "rid": "ri.ReviewCase.browserStackShape",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewCase.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "caseId": {
+          "caseTitle": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaseId",
-            "rid": "ri.ReviewCase.caseId",
+            "displayName": "CaseTitle",
+            "rid": "ri.ReviewCase.caseTitle",
             "status": {
               "type": "active"
             },
@@ -1903,24 +2314,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isAutomated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ReviewCase.isActive",
+            "displayName": "IsAutomated",
+            "rid": "ri.ReviewCase.isAutomated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scenarioName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScenarioName",
-            "rid": "ri.ReviewCase.scenarioName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewCase.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "priority": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Priority",
+            "rid": "ri.ReviewCase.priority",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewCase.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.ReviewCase.reviewStatus",
             "status": {
               "type": "active"
             },
@@ -1973,7 +2420,7 @@
     "ReviewVerdict": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1982,20 +2429,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "cases",
-          "cardinality": "MANY",
-          "displayName": "cases",
-          "linkTypeRid": "ri.ReviewVerdict.verdict-from-case.ReviewCase",
+          "apiName": "reviewCase",
+          "cardinality": "ONE",
+          "displayName": "reviewCase",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReviewCase.review-case-has-verdict.ReviewVerdict",
           "objectTypeApiName": "ReviewCase",
           "status": "ACTIVE"
         },
         {
-          "apiName": "skills",
-          "cardinality": "ONE",
-          "displayName": "skills",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AgentSkill.skill-drives-verdict.ReviewVerdict",
-          "objectTypeApiName": "AgentSkill",
+          "apiName": "influencedDecisions",
+          "cardinality": "MANY",
+          "displayName": "influencedDecisions",
+          "linkTypeRid": "ri.ReviewVerdict.review-verdict-influences-decision.ArchitectureDecision",
+          "objectTypeApiName": "ArchitectureDecision",
           "status": "ACTIVE"
         }
       ],
@@ -2003,7 +2450,7 @@
         "aliases": [],
         "apiName": "ReviewVerdict",
         "datasources": [],
-        "description": "The pure verdict produced by core.cljc after evaluating a review case against a target artifact on a real browser/device.",
+        "description": "The structured outcome of a review case execution, recording pass/fail status, findings, and the agent or human who produced it.",
         "displayName": "Review Verdict",
         "icon": {
           "color": "#2D72D2",
@@ -2013,12 +2460,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "agentLoopIterations": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AgentLoopIterations",
-            "rid": "ri.ReviewVerdict.agentLoopIterations",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewVerdict.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceScore",
+            "rid": "ri.ReviewVerdict.confidenceScore",
             "status": {
               "type": "active"
             },
@@ -2073,12 +2532,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findings": {
+          "findingsSummary": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Findings",
-            "rid": "ri.ReviewVerdict.findings",
+            "displayName": "FindingsSummary",
+            "rid": "ri.ReviewVerdict.findingsSummary",
             "status": {
               "type": "active"
             },
@@ -2097,12 +2556,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passStatus": {
+          "isBlocking": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "PassStatus",
-            "rid": "ri.ReviewVerdict.passStatus",
+            "displayName": "IsBlocking",
+            "rid": "ri.ReviewVerdict.isBlocking",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewVerdict.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewVerdict.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2115,18 +2598,6 @@
             },
             "displayName": "ReviewedAt",
             "rid": "ri.ReviewVerdict.reviewedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "score": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Score",
-            "rid": "ri.ReviewVerdict.score",
             "status": {
               "type": "active"
             },
@@ -2157,12 +2628,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verdictId": {
+          "verdictOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerdictId",
-            "rid": "ri.ReviewVerdict.verdictId",
+            "displayName": "VerdictOutcome",
+            "rid": "ri.ReviewVerdict.verdictOutcome",
             "status": {
               "type": "active"
             },
@@ -2175,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uiReviewHarnessGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "uiReviewHarnessGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.ui-review-harness-to-repository-anchor.ReviewCase",
+          "objectTypeApiName": "ReviewCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uiReviewHarnessDomainItems",
+          "cardinality": "MANY",
+          "displayName": "uiReviewHarnessDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.ui-review-harness-to-canonical-parent.ReviewCase",
+          "objectTypeApiName": "ReviewCase",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiUiReview",
-    "description": "Ontology for the BrowserStack OSS-compatible UI/UX review harness that evaluates Awai Otehon OS shell builds and itonami dApp artifacts on real browsers and devices.",
+    "description": "Ontology for the BrowserStack OSS-compatible UI/UX review harness covering review cases, verdicts, architecture decisions, agent skills, browser shapes, and MCP server manifests.",
     "displayName": "Itonami UI Review Harness",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ui-review-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

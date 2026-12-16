@@ -1,5 +1,6 @@
 export {
   acceptArchitectureDecision,
+  activateAgentSkill,
   recordVerdict,
   registerReviewCase,
   syncBrowserstackShape,
@@ -14,7 +15,9 @@ export {
   AgentSkill,
   ArchitectureDecision,
   BrowserStackShape,
+  RepositoryAnchor,
   McpServerManifest,
+  SekaiShushuDomain,
   ReviewCase,
   ReviewVerdict,
 } from './ontology/objects.js';

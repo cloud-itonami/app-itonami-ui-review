@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace acceptArchitectureDecision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adrId: {
-      displayName: 'AdrId';
+    adrNumber: {
+      displayName: 'AdrNumber';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,11 +29,23 @@ export namespace acceptArchitectureDecision {
       nullable: false;
       type: 'timestamp';
     };
-    decisionDate: {
-      displayName: 'DecisionDate';
+    decidedAt: {
+      displayName: 'DecidedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    decisionStatus: {
+      displayName: 'DecisionStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    decisionTitle: {
+      displayName: 'DecisionTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,11 +71,11 @@ export namespace acceptArchitectureDecision {
       nullable: false;
       type: 'string';
     };
-    isSuperseded: {
-      displayName: 'IsSuperseded';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     rationale: {
       displayName: 'Rationale';
@@ -65,16 +83,10 @@ export namespace acceptArchitectureDecision {
       nullable: true;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    title: {
-      displayName: 'Title';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +104,20 @@ export namespace acceptArchitectureDecision {
   };
 
   /**
-   * Marks an ADR as accepted and records the decision date.
+   * Transitions an ADR from proposed to accepted status, recording the decision timestamp.
    */
   export interface Params {
-    readonly adrId: ActionParam.PrimitiveType<'string'>;
+    readonly adrNumber: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly decidedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly decisionStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly decisionTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +127,11 @@ export namespace acceptArchitectureDecision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSuperseded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
-
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace acceptArchitectureDecision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an ADR as accepted and records the decision date.
+     * Transitions an ADR from proposed to accepted status, recording the decision timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acceptArchitectureDecision.Params,
@@ -140,30 +156,32 @@ export namespace acceptArchitectureDecision {
 }
 
 /**
- * Marks an ADR as accepted and records the decision date.
+ * Transitions an ADR from proposed to accepted status, recording the decision timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adrId
+ * @param {ActionParam.PrimitiveType<"integer">} adrNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decisionDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [decidedAt]
+ * @param {ActionParam.PrimitiveType<"string">} decisionStatus
+ * @param {ActionParam.PrimitiveType<"string">} decisionTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSuperseded]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [rationale]
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acceptArchitectureDecision extends ActionDefinition<acceptArchitectureDecision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acceptArchitectureDecision';
-    description: 'Marks an ADR as accepted and records the decision date.';
+    description: 'Transitions an ADR from proposed to accepted status, recording the decision timestamp.';
     displayName: 'Accept Architecture Decision';
     modifiedEntities: {
       ArchitectureDecision: {

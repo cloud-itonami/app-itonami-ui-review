@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReviewCase } from './ReviewCase.js';
-import type { AgentSkill } from './AgentSkill.js';
+import type { ArchitectureDecision } from './ArchitectureDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +18,40 @@ import type {
 
 export namespace ReviewVerdict {
   export type PropertyKeys =
-    | 'agentLoopIterations'
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'findings'
+    | 'findingsSummary'
     | 'governanceStatus'
-    | 'passStatus'
+    | 'isBlocking'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
-    | 'score'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verdictId';
+    | 'verdictOutcome';
 
   export interface Links {
-    readonly cases: ReviewCase.ObjectSet;
-    readonly skills: $SingleLinkAccessor<AgentSkill>;
+    readonly influencedDecisions: ArchitectureDecision.ObjectSet;
+    readonly reviewCase: $SingleLinkAccessor<ReviewCase>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentLoopIterations'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentLoopIterations: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceScore'
+     */
+    readonly confidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +79,9 @@ export namespace ReviewVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'Findings'
+     *   display name: 'FindingsSummary'
      */
-    readonly findings: $PropType['string'] | undefined;
+    readonly findingsSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +91,27 @@ export namespace ReviewVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'PassStatus'
+     *   display name: 'IsBlocking'
      */
-    readonly passStatus: $PropType['boolean'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReviewedAt'
      */
     readonly reviewedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Score'
-     */
-    readonly score: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +127,9 @@ export namespace ReviewVerdict {
     /**
      *   property status: active
      *
-     *   display name: 'VerdictId'
+     *   display name: 'VerdictOutcome'
      */
-    readonly verdictId: $PropType['string'] | undefined;
+    readonly verdictOutcome: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +160,7 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
     strictProps: ReviewVerdict.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewVerdict';
-    description: 'The pure verdict produced by core.cljc after evaluating a review case against a target artifact on a real browser/device.';
+    description: 'The structured outcome of a review case execution, recording pass/fail status, findings, and the agent or human who produced it.';
     displayName: 'Review Verdict';
     icon: {
       type: 'blueprint';
@@ -155,14 +169,14 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cases: $ObjectMetadata.Link<ReviewCase, true>;
-      skills: $ObjectMetadata.Link<AgentSkill, false>;
+      influencedDecisions: $ObjectMetadata.Link<ArchitectureDecision, true>;
+      reviewCase: $ObjectMetadata.Link<ReviewCase, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +185,15 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentLoopIterations'
+       *   display name: 'CanonicalTargetId'
        */
-      agentLoopIterations: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceScore'
+       */
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +221,9 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Findings'
+       *   display name: 'FindingsSummary'
        */
-      findings: $PropertyDef<'string', 'nullable', 'single'>;
+      findingsSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +233,27 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PassStatus'
+       *   display name: 'IsBlocking'
        */
-      passStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReviewedAt'
        */
       reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Score'
-       */
-      score: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,9 +269,9 @@ export interface ReviewVerdict extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerdictId'
+       *   display name: 'VerdictOutcome'
        */
-      verdictId: $PropertyDef<'string', 'nullable', 'single'>;
+      verdictOutcome: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ReviewVerdict';
     status: 'ACTIVE';

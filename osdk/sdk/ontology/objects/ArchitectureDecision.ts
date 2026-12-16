@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowserStackShape } from './BrowserStackShape.js';
+import type { ReviewCase } from './ReviewCase.js';
+import type { ReviewVerdict } from './ReviewVerdict.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,40 @@ import type {
 
 export namespace ArchitectureDecision {
   export type PropertyKeys =
-    | 'adrId'
+    | 'adrNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionDate'
+    | 'decidedAt'
+    | 'decisionStatus'
+    | 'decisionTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuperseded'
+    | 'ontologyVerificationState'
     | 'rationale'
-    | 'status'
-    | 'title'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shapes: BrowserStackShape.ObjectSet;
+    readonly governedCases: ReviewCase.ObjectSet;
+    readonly influencingVerdicts: $SingleLinkAccessor<ReviewVerdict>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdrId'
+     *   display name: 'AdrNumber'
      */
-    readonly adrId: $PropType['string'] | undefined;
+    readonly adrNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +61,21 @@ export namespace ArchitectureDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionDate'
+     *   display name: 'DecidedAt'
      */
-    readonly decisionDate: $PropType['timestamp'] | undefined;
+    readonly decidedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecisionStatus'
+     */
+    readonly decisionStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DecisionTitle'
+     */
+    readonly decisionTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +103,9 @@ export namespace ArchitectureDecision {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuperseded'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSuperseded: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +115,9 @@ export namespace ArchitectureDecision {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Title'
-     */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
     strictProps: ArchitectureDecision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ArchitectureDecision';
-    description: 'An Architecture Decision Record (ADR) in docs/adr/ that documents design choices for the review harness.';
+    description: 'An Architecture Decision Record (ADR) governing review harness design choices, such as BrowserStack OSS eligibility or agent-driven review adoption.';
     displayName: 'Architecture Decision';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shapes: $ObjectMetadata.Link<BrowserStackShape, true>;
+      governedCases: $ObjectMetadata.Link<ReviewCase, true>;
+      influencingVerdicts: $ObjectMetadata.Link<ReviewVerdict, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +185,15 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdrId'
+       *   display name: 'AdrNumber'
        */
-      adrId: $PropertyDef<'string', 'nullable', 'single'>;
+      adrNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +203,21 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionDate'
+       *   display name: 'DecidedAt'
        */
-      decisionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecisionStatus'
+       */
+      decisionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DecisionTitle'
+       */
+      decisionTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +245,9 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuperseded'
+       *   display name: 'OntologyVerificationState'
        */
-      isSuperseded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +257,9 @@ export interface ArchitectureDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Title'
-       */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

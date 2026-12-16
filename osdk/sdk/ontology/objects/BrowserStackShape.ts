@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ReviewCase } from './ReviewCase.js';
-import type { ArchitectureDecision } from './ArchitectureDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +18,7 @@ import type {
 export namespace BrowserStackShape {
   export type PropertyKeys =
     | 'browserName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deviceType'
     | 'egressPermitted'
@@ -26,15 +26,15 @@ export namespace BrowserStackShape {
     | 'executionMode'
     | 'governanceStatus'
     | 'isOssEligible'
-    | 'lastSyncedAt'
-    | 'osVersion'
-    | 'shapeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'viewportHeight'
+    | 'viewportWidth';
 
   export interface Links {
-    readonly adrs: $SingleLinkAccessor<ArchitectureDecision>;
-    readonly cases: $SingleLinkAccessor<ReviewCase>;
+    readonly reviewCases: $SingleLinkAccessor<ReviewCase>;
   }
 
   export interface Props {
@@ -44,6 +44,12 @@ export namespace BrowserStackShape {
      *   display name: 'BrowserName'
      */
     readonly browserName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +95,15 @@ export namespace BrowserStackShape {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OsVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly osVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShapeId'
-     */
-    readonly shapeId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +116,18 @@ export namespace BrowserStackShape {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViewportHeight'
+     */
+    readonly viewportHeight: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViewportWidth'
+     */
+    readonly viewportWidth: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +158,7 @@ export interface BrowserStackShape extends $ObjectTypeDefinition {
     strictProps: BrowserStackShape.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BrowserStackShape';
-    description: 'A declarative shape (compat/browserstack-shape.json) describing browser/device configurations for the BrowserStack Open Source program.';
+    description: 'A declarative shape describing a browser/device combination for BrowserStack real-browser session provisioning.';
     displayName: 'BrowserStack Shape';
     icon: {
       type: 'blueprint';
@@ -155,14 +167,13 @@ export interface BrowserStackShape extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adrs: $ObjectMetadata.Link<ArchitectureDecision, false>;
-      cases: $ObjectMetadata.Link<ReviewCase, false>;
+      reviewCases: $ObjectMetadata.Link<ReviewCase, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,6 +185,12 @@ export interface BrowserStackShape extends $ObjectTypeDefinition {
        *   display name: 'BrowserName'
        */
       browserName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +236,15 @@ export interface BrowserStackShape extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OsVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      osVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShapeId'
-       */
-      shapeId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +257,18 @@ export interface BrowserStackShape extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViewportHeight'
+       */
+      viewportHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViewportWidth'
+       */
+      viewportWidth: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.BrowserStackShape';
     status: 'ACTIVE';
