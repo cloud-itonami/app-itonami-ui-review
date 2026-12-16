@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BrowserStackShape } from './BrowserStackShape.js';
 import type { ReviewVerdict } from './ReviewVerdict.js';
+import type { BrowserStackShape } from './BrowserStackShape.js';
+import type { ArchitectureDecision } from './ArchitectureDecision.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +21,43 @@ import type {
 
 export namespace ReviewCase {
   export type PropertyKeys =
-    | 'browserStackShape'
-    | 'caseId'
+    | 'canonicalTargetId'
+    | 'caseTitle'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'scenarioName'
+    | 'isAutomated'
+    | 'ontologyVerificationState'
+    | 'priority'
+    | 'repositoryAnchorId'
+    | 'reviewStatus'
     | 'targetDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly shapes: BrowserStackShape.ObjectSet;
-    readonly verdicts: $SingleLinkAccessor<ReviewVerdict>;
+    readonly browserShapes: BrowserStackShape.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingDecision: $SingleLinkAccessor<ArchitectureDecision>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly verdicts: ReviewVerdict.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrowserStackShape'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly browserStackShape: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CaseTitle'
      */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly caseTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +91,33 @@ export namespace ReviewCase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsAutomated'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isAutomated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScenarioName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scenarioName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Priority'
+     */
+    readonly priority: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +166,7 @@ export interface ReviewCase extends $ObjectTypeDefinition {
     strictProps: ReviewCase.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewCase';
-    description: 'A declarative test case defined in cases/review-cases.edn that specifies a UI/UX scenario to be evaluated against a target artifact.';
+    description: 'A single UI/UX review scenario targeting an Otehon shell build or dApp artifact, executed via BrowserStack real-browser sessions.';
     displayName: 'Review Case';
     icon: {
       type: 'blueprint';
@@ -148,14 +175,17 @@ export interface ReviewCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shapes: $ObjectMetadata.Link<BrowserStackShape, true>;
-      verdicts: $ObjectMetadata.Link<ReviewVerdict, false>;
+      browserShapes: $ObjectMetadata.Link<BrowserStackShape, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingDecision: $ObjectMetadata.Link<ArchitectureDecision, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      verdicts: $ObjectMetadata.Link<ReviewVerdict, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +194,15 @@ export interface ReviewCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrowserStackShape'
+       *   display name: 'CanonicalTargetId'
        */
-      browserStackShape: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CaseTitle'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      caseTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +236,33 @@ export interface ReviewCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsAutomated'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAutomated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScenarioName'
+       *   display name: 'OntologyVerificationState'
        */
-      scenarioName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Priority'
+       */
+      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

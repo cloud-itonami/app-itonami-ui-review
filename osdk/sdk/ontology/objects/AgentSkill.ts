@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReviewVerdict } from './ReviewVerdict.js';
 import type { McpServerManifest } from './McpServerManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +17,33 @@ import type {
 
 export namespace AgentSkill {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'maxIterations'
-    | 'promptTemplate'
-    | 'skillId'
+    | 'invocationCount'
+    | 'isActive'
+    | 'lastInvokedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'skillDescription'
     | 'skillName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly manifests: $SingleLinkAccessor<McpServerManifest>;
-    readonly verdicts: ReviewVerdict.ObjectSet;
+    readonly mcpServers: McpServerManifest.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,27 +77,39 @@ export namespace AgentSkill {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'InvocationCount'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly invocationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxIterations'
+     *   display name: 'IsActive'
      */
-    readonly maxIterations: $PropType['integer'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PromptTemplate'
+     *   display name: 'LastInvokedAt'
      */
-    readonly promptTemplate: $PropType['string'] | undefined;
+    readonly lastInvokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SkillId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly skillId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SkillDescription'
+     */
+    readonly skillDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface AgentSkill extends $ObjectTypeDefinition {
     strictProps: AgentSkill.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AgentSkill';
-    description: 'A skill definition (agent/SKILL.md) that governs the agent-driven live review loop described in ADR 0002.';
+    description: 'A skill definition used by the itonami review agent loop to drive automated UI/UX inspection via MCP tool calls.';
     displayName: 'Agent Skill';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface AgentSkill extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      manifests: $ObjectMetadata.Link<McpServerManifest, false>;
-      verdicts: $ObjectMetadata.Link<ReviewVerdict, true>;
+      mcpServers: $ObjectMetadata.Link<McpServerManifest, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,27 +218,39 @@ export interface AgentSkill extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'InvocationCount'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      invocationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxIterations'
+       *   display name: 'IsActive'
        */
-      maxIterations: $PropertyDef<'integer', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PromptTemplate'
+       *   display name: 'LastInvokedAt'
        */
-      promptTemplate: $PropertyDef<'string', 'nullable', 'single'>;
+      lastInvokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SkillId'
+       *   display name: 'OntologyVerificationState'
        */
-      skillId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SkillDescription'
+       */
+      skillDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,25 +17,33 @@ import type {
 
 export namespace McpServerManifest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfCheckPassing'
-    | 'lastValidatedAt'
-    | 'manifestId'
-    | 'protocolVersion'
+    | 'isReachable'
+    | 'lastProbedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'serverName'
+    | 'serverVersion'
     | 'toolCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly skills: AgentSkill.ObjectSet;
+    readonly agentSkills: $SingleLinkAccessor<AgentSkill>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,33 +77,39 @@ export namespace McpServerManifest {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfCheckPassing'
+     *   display name: 'IsReachable'
      */
-    readonly isSelfCheckPassing: $PropType['boolean'] | undefined;
+    readonly isReachable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastValidatedAt'
+     *   display name: 'LastProbedAt'
      */
-    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    readonly lastProbedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly protocolVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ServerName'
      */
     readonly serverName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServerVersion'
+     */
+    readonly serverVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface McpServerManifest extends $ObjectTypeDefinition {
     strictProps: McpServerManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'McpServerManifest';
-    description: 'The MCP (Model Context Protocol) server manifest (mcp/ui-review/manifest.json) that exposes the UI review harness as an MCP tool.';
+    description: 'A manifest describing an MCP (Model Context Protocol) server endpoint used by the review agent for tool discovery and invocation.';
     displayName: 'MCP Server Manifest';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface McpServerManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      skills: $ObjectMetadata.Link<AgentSkill, true>;
+      agentSkills: $ObjectMetadata.Link<AgentSkill, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +218,39 @@ export interface McpServerManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfCheckPassing'
+       *   display name: 'IsReachable'
        */
-      isSelfCheckPassing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReachable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastValidatedAt'
+       *   display name: 'LastProbedAt'
        */
-      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastProbedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestId'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ServerName'
        */
       serverName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServerVersion'
+       */
+      serverVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,6 +17,12 @@ export namespace syncBrowserstackShape {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,22 +65,16 @@ export namespace syncBrowserstackShape {
       nullable: true;
       type: 'boolean';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    osVersion: {
-      displayName: 'OsVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shapeId: {
-      displayName: 'ShapeId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -89,13 +89,27 @@ export namespace syncBrowserstackShape {
       nullable: false;
       type: 'string';
     };
+    viewportHeight: {
+      displayName: 'ViewportHeight';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    viewportWidth: {
+      displayName: 'ViewportWidth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json.
+   * Synchronizes a browser/device shape declaration against the BrowserStack OSS eligibility matrix.
    */
   export interface Params {
     readonly browserName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,21 +125,23 @@ export namespace syncBrowserstackShape {
 
     readonly isOssEligible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly osVersion?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly shapeId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly viewportHeight?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly viewportWidth: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json.
+     * Synchronizes a browser/device shape declaration against the BrowserStack OSS eligibility matrix.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncBrowserstackShape.Params,
@@ -140,13 +156,14 @@ export namespace syncBrowserstackShape {
 }
 
 /**
- * Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json.
+ * Synchronizes a browser/device shape declaration against the BrowserStack OSS eligibility matrix.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} browserName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} deviceType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -154,16 +171,17 @@ export namespace syncBrowserstackShape {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isOssEligible]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} [osVersion]
- * @param {ActionParam.PrimitiveType<"string">} shapeId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} [viewportHeight]
+ * @param {ActionParam.PrimitiveType<"integer">} viewportWidth
  */
 export interface syncBrowserstackShape extends ActionDefinition<syncBrowserstackShape.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncBrowserstackShape';
-    description: 'Syncs or updates a BrowserStack shape declaration from compat/browserstack-shape.json.';
+    description: 'Synchronizes a browser/device shape declaration against the BrowserStack OSS eligibility matrix.';
     displayName: 'Sync BrowserStack Shape';
     modifiedEntities: {
       BrowserStackShape: {

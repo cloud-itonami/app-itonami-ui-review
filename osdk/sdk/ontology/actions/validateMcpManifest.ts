@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateMcpManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,28 +47,28 @@ export namespace validateMcpManifest {
       nullable: false;
       type: 'string';
     };
-    isSelfCheckPassing: {
-      displayName: 'IsSelfCheckPassing';
+    isReachable: {
+      displayName: 'IsReachable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastValidatedAt: {
-      displayName: 'LastValidatedAt';
+    lastProbedAt: {
+      displayName: 'LastProbedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    manifestId: {
-      displayName: 'ManifestId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    protocolVersion: {
-      displayName: 'ProtocolVersion';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     serverName: {
@@ -71,10 +77,16 @@ export namespace validateMcpManifest {
       nullable: false;
       type: 'string';
     };
+    serverVersion: {
+      displayName: 'ServerVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     toolCount: {
       displayName: 'ToolCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
     updatedAt: {
@@ -92,9 +104,11 @@ export namespace validateMcpManifest {
   };
 
   /**
-   * Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status.
+   * Runs the MCP self-check probe against a server manifest and updates reachability status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,17 +119,19 @@ export namespace validateMcpManifest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSelfCheckPassing?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isReachable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastValidatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastProbedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly manifestId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly protocolVersion: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serverName: ActionParam.PrimitiveType<'string'>;
 
-    readonly toolCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly serverVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly toolCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace validateMcpManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status.
+     * Runs the MCP self-check probe against a server manifest and updates reachability status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateMcpManifest.Params,
@@ -140,30 +156,32 @@ export namespace validateMcpManifest {
 }
 
 /**
- * Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status.
+ * Runs the MCP self-check probe against a server manifest and updates reachability status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSelfCheckPassing]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastValidatedAt]
- * @param {ActionParam.PrimitiveType<"string">} manifestId
- * @param {ActionParam.PrimitiveType<"string">} protocolVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReachable]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastProbedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serverName
- * @param {ActionParam.PrimitiveType<"integer">} [toolCount]
+ * @param {ActionParam.PrimitiveType<"string">} serverVersion
+ * @param {ActionParam.PrimitiveType<"integer">} toolCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateMcpManifest extends ActionDefinition<validateMcpManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateMcpManifest';
-    description: 'Runs mcp_selfcheck.cljc to validate the MCP server manifest and updates the self-check status.';
+    description: 'Runs the MCP self-check probe against a server manifest and updates reachability status.';
     displayName: 'Validate MCP Manifest';
     modifiedEntities: {
       McpServerManifest: {

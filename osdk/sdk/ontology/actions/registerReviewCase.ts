@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerReviewCase {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    browserStackShape: {
-      displayName: 'BrowserStackShape';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    caseId: {
-      displayName: 'CaseId';
+    caseTitle: {
+      displayName: 'CaseTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,14 +53,32 @@ export namespace registerReviewCase {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isAutomated: {
+      displayName: 'IsAutomated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    scenarioName: {
-      displayName: 'ScenarioName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    priority: {
+      displayName: 'Priority';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,12 @@ export namespace registerReviewCase {
   };
 
   /**
-   * Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution.
+   * Registers a new UI/UX review case with target artifact digest, priority, and automation flag.
    */
   export interface Params {
-    readonly browserStackShape?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly caseId: ActionParam.PrimitiveType<'string'>;
+    readonly caseTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +121,15 @@ export namespace registerReviewCase {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isAutomated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly scenarioName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly priority?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly targetDigest: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace registerReviewCase {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution.
+     * Registers a new UI/UX review case with target artifact digest, priority, and automation flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerReviewCase.Params,
@@ -132,21 +156,24 @@ export namespace registerReviewCase {
 }
 
 /**
- * Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution.
+ * Registers a new UI/UX review case with target artifact digest, priority, and automation flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [browserStackShape]
- * @param {ActionParam.PrimitiveType<"string">} caseId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} caseTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} scenarioName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAutomated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [priority]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"string">} targetDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace registerReviewCase {
 export interface registerReviewCase extends ActionDefinition<registerReviewCase.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerReviewCase';
-    description: 'Registers a new review case from cases/review-cases.edn into the ontology for tracking and execution.';
+    description: 'Registers a new UI/UX review case with target artifact digest, priority, and automation flag.';
     displayName: 'Register Review Case';
     modifiedEntities: {
       ReviewCase: {
